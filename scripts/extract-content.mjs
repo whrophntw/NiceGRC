@@ -30,6 +30,8 @@ fs.mkdirSync(PUB, { recursive: true })
 const slugify = (f) => f.replace(/\.html$/, "")
 // Pages retired from the site entirely: not emitted, and links to them are treated as dead.
 const RETIRED = new Set(["azure_iam", "modern_grc", "MoE", "cicid-pipeline"])
+// Images that have a transparent dark twin in assets/image-overrides/ (same filename).
+const DARK_ASSETS = new Set(["hermesArch.svg"])
 const files = fs.readdirSync(SRC).filter((f) => f.endsWith(".html") && !RETIRED.has(slugify(f)))
 const slugs = new Set(files.map(slugify)) // every page that actually exists
 
@@ -62,6 +64,16 @@ function extract(file) {
   s = s.replace(/src="images\//gi, 'src="/images/')
   s = s.replace(/src="(?!https?:|\/|data:)([^"]+\.(?:png|jpe?g|webp|svg|gif))"/gi, 'src="/images/$1"')
 
+  // 4. the old light-theme blend is meaningless on the dark theme: strip it.
+  //    Images with no dark twin get a `data-plate` marker (light frame); dark
+  //    twins render transparent and need no marker.
+  s = s.replace(/<img\b[^>]*>/gi, (tag) => {
+    if (!/mix-blend-mode/i.test(tag)) return tag
+    const file = (tag.match(/src="[^"]*\/([^"/]+)"/) || [])[1] || ""
+    const out = tag.replace(/\s*style="[^"]*mix-blend-mode[^"]*"/i, "")
+    return DARK_ASSETS.has(file) ? out : out.replace(/^<img/i, "<img data-plate")
+  })
+
   return s.replace(/\n{3,}/g, "\n\n").trim() + "\n"
 }
 
@@ -82,3 +94,15 @@ if (fs.existsSync(imgSrc)) {
   }
 }
 console.log(`copied ${imgs} images -> public/images/`)
+
+// dark twins override their light originals under the same filename
+const OVR = path.join(DST, "assets", "image-overrides")
+if (fs.existsSync(OVR)) {
+  let ov = 0
+  for (const f of fs.readdirSync(OVR)) {
+    if (f === ".DS_Store") continue
+    fs.copyFileSync(path.join(OVR, f), path.join(PUB, f))
+    ov++
+  }
+  console.log(`overlaid ${ov} dark asset(s) -> public/images/`)
+}

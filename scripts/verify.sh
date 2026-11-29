@@ -67,6 +67,13 @@ chk "link-list separators restored"            "grep -qF 'link-list a + a::befor
 if grep -qF '/ ""' src/index.css; then ok "pipe carries empty alt-text (a11y)"
 else no "pipe carries empty alt-text (a11y)"; fi
 
+echo "images (dark theme)"
+chk "dark twin source exists"     "test -f assets/image-overrides/hermesArch.svg"
+chk "dark twin shipped to public" "grep -q 'e8e5df' public/images/hermesArch.svg"
+chk "no inline blend in content"  "! grep -rq 'mix-blend-mode' src/content"
+chk "raster img carries data-plate" "grep -q 'data-plate' src/content/comply_dotpie.html"
+chk "dark-twin img has NO plate"  "! grep -q 'data-plate' src/content/hermes_architecture.html"
+
 echo "serve (SPA deep links via navigationFallback)"
 node_modules/.bin/vite preview --port 4199 --strictPort >/tmp/hermes-verify-preview.log 2>&1 &
 pid=$!; sleep 3

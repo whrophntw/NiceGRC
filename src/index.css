@@ -158,6 +158,17 @@
 .doc-prose ol { list-style: decimal; padding-left: 1.25rem; margin: 0 0 1.1rem; }
 .doc-prose li { margin-bottom: 0.5rem; }
 .doc-prose img { max-width: 100%; height: auto; display: block; margin: 2rem auto; }
+/* The old site dissolved light "plate" images into the paper with
+   `mix-blend-mode: multiply` (white × paper ≈ paper); on the dark theme that
+   only compounds darkness. The extractor strips the blend and tags raster
+   images `data-plate` — a light frame for them to sit in. Images with a dark
+   twin (assets/image-overrides/) get no tag and blend into the page. */
+.doc-prose img[data-plate] {
+  background: #f4f4f4;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.5rem;
+}
 .doc-prose figure { margin: 2rem 0 1.1rem; }
 .doc-prose figcaption { margin-top: 0.9rem; font-size: 0.85rem; opacity: 0.72; }
 .doc-prose center { display: block; text-align: center; }

@@ -20,8 +20,10 @@ below is what was actually run and verified, including the version-specific gotc
 | Layout | Single centered column, `max-width: 640–900px` | 2-column: fixed sidebar + content column |
 | Deploy | Push `.html` to GitHub → **Azure Static Web Apps** | `npm run build` → `dist/` → Azure SWA (Oryx) |
 
-The site's visual identity is preserved on purpose: Times New Roman serif, `#e9ded4` paper,
-`#12126d` ink, `#044c9f` link. "Anti-AI-slop" is a feature — **keep near-zero border radius.**
+The site's visual identity is carried over — Times New Roman serif, near-zero border radius
+("anti-AI-slop"). The palette is the dark **Midnight** scheme: `#0e1220` ground, `#e8e5df` bone
+text, `#7aa2ff` accent. The original warm-beige palette (`#e9ded4` / `#12126d` / `#044c9f`) read
+dingy and was retired; it lives in git history.
 
 ---
 
@@ -74,21 +76,20 @@ token set. `sidebar` is the key component — it *is* the docs layout (see §6).
 
 ## 4. Theme: map the old CSS vars onto shadcn tokens
 
-In `src/index.css`, keep the shadcn `@theme inline {}` block, then override the `:root` tokens.
-The three originals stay authoritative:
+In `src/index.css`, keep the shadcn `@theme inline {}` block, then set the `:root` tokens. The
+current palette is **Midnight** (full set in index.css): ground `#0e1220`, text `#e8e5df`, accent
+`#7aa2ff`, surfaces `#161b2b`, sidebar `#12172a`. `<html class="dark">` keeps shadcn's `dark:`
+variants live. Retheming means editing these tokens — nothing else references raw colours.
 
 ```css
 :root {
-  --ink:#12126d; --paper:#e9ded4; --link:#044c9f;
-
-  --background:var(--paper);      --foreground:var(--ink);
-  --card:#efe6dd;                 --card-foreground:var(--ink);
-  --primary:var(--link);          --primary-foreground:var(--paper);
-  --secondary:#ded2c6;            --muted:#e1d6ca;  --muted-foreground:#5b5b7e;
-  --accent:#ddd0c3;               --border:#12126d33; --ring:var(--link);
-  --radius:0.2rem;                /* near-flat, on purpose */
-  --sidebar:#e4d8cc;              --sidebar-foreground:var(--ink);
-  --sidebar-accent:#d8cabc;       --sidebar-border:#12126d33;
+  --background:#0e1220;  --foreground:#e8e5df;
+  --card:#161b2b;        --popover:#161b2b;
+  --primary:#7aa2ff;     --primary-foreground:#0e1220;
+  --secondary:#1b2133;   --muted:#1b2133;    --muted-foreground:#9aa3b8;
+  --accent:#232a40;      --border:#ffffff1f; --ring:#7aa2ff;
+  --radius:0.2rem;       /* near-flat, on purpose */
+  --sidebar:#12172a;     --sidebar-accent:#232a40; --sidebar-border:#ffffff1f;
 }
 ```
 
@@ -198,6 +199,12 @@ Locked in after an iterate-and-review pass:
   given empty alt-text so it stays out of the accessible name) and `.hermes-link` (centered CTA).
 - **Active nav state**: accent background + 2px primary left bar + semibold primary text — passes
   the glance test. Brand lives once, in the header (the sidebar dropped its duplicate wordmark).
+- **Light-theme images on a dark theme.** Old pages used an inline `mix-blend-mode: multiply` to
+  dissolve light diagram plates into the paper (`white × paper ≈ paper`); on a dark ground multiply
+  only compounds darkness. The extractor strips the blend, tags rasters `data-plate` (a light frame
+  to sit in), and overlays any transparent *dark twin* from `assets/image-overrides/` under the same
+  filename so it blends into the page. Both live in the extractor, so `npm run content` preserves
+  them. Regenerate + preview: `npm run content && npm run dev`.
 
 ---
 
