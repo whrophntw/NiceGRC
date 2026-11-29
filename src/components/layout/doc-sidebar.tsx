@@ -9,7 +9,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import { navGroups } from "@/lib/site-map"
+import { visibleGroups } from "@/lib/site-map"
 import { cn } from "@/lib/utils"
 
 /**
@@ -17,8 +17,8 @@ import { cn } from "@/lib/utils"
  * (litellm-style); under `md` shadcn turns the same markup into an off-canvas
  * Sheet driven by <SidebarTrigger/> in the header.
  *
- * No wordmark here on purpose — the header owns the brand, so the sidebar can
- * spend its first pixels on navigation.
+ * Renders `visibleGroups` — hidden pages stay routable but drop out here, and
+ * any group left empty disappears with them.
  */
 export function DocSidebar() {
   const { pathname } = useLocation()
@@ -26,7 +26,7 @@ export function DocSidebar() {
   return (
     <Sidebar variant="sidebar" collapsible="offcanvas">
       <SidebarContent className="gap-1 px-2.5 py-4">
-        {navGroups.map((group) => (
+        {visibleGroups.map((group) => (
           <SidebarGroup
             key={group.label}
             className="border-t border-sidebar-border/50 pt-3 first:border-t-0 first:pt-0"

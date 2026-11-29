@@ -48,8 +48,11 @@ dead=$(grep -rhoE 'href="/[^"#]+"' src/content 2>/dev/null | sed 's|href="/||; s
 
 echo "ia"
 chk "no drifted App.css import" "! grep -q App.css src/App.tsx src/main.tsx"
-chk "site-map: 21 nav items"    "[ \"$(grep -cE '\{ slug: \"' src/lib/site-map.ts)\" = 21 ]"
-chk "site-map: 21 route paths"  "[ \"$(grep -c 'path: \"/' src/lib/site-map.ts)\" = 21 ]"
+chk "site-map: 21 route entries"  "[ \"$(grep -cE '\{ slug: \"' src/lib/site-map.ts)\" = 21 ]"
+chk "site-map: 4 hidden items"    "[ \"$(grep -c 'hidden: true }' src/lib/site-map.ts)\" = 4 ]"
+chk "sidebar renders visibleGroups" "grep -q visibleGroups src/components/layout/doc-sidebar.tsx"
+chk "header drops duplicate nav"  "! grep -q NavLink src/components/layout/site-header.tsx"
+chk "no duplicate page footer"    "! grep -q 'WW &middot;' src/pages/doc-page.tsx"
 
 echo "polish (alignment variant + restored legacy css)"
 chk "doc-page opts into .docs-prose"           "grep -q docs-prose src/pages/doc-page.tsx"
