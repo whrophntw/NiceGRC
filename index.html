@@ -1,96 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WW Nice.grc</title>
-<style>
-  :root {
-    --ink: #12126d;
-    --paper: #e9ded4;
-    --link: #044c9f;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0 auto;
-    padding: 2.5rem 1.25rem;
-    max-width: 640px;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: "Times New Roman", Times, Georgia, serif;
-    font-size: 17px;
-    line-height: 1.55;
-  }
-  h1, h2 { line-height: 1.25; }
-  h1 { font-size: 1.75rem; margin: 0 0 1rem; text-align: center; }
-  h2 { font-size: 1.15rem; margin: 2rem 0 0.5rem; }
-  p { margin: 0 0 1.1rem; }
-  ul { margin: 0 0 1.1rem; padding-left: 1.25rem; }
-  li { margin-bottom: 0.5rem; }
-  a { color: var(--link); text-decoration: underline; overflow-wrap: anywhere; }
-  code {
-    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.88em;
-  }
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1.25rem;
-    margin-bottom: 2rem;
-    text-align: center;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--ink);
-  }
-  nav a { text-decoration: none; }
-  nav a:hover { text-decoration: underline; }
-  figure { margin: 2rem 0 1.1rem; }
-  figure img { display: block; width: 100%; height: auto; }
-  figcaption { margin-top: 0.6rem; font-size: 0.85rem; opacity: 0.72; }
-  footer {
-    margin-top: 3rem;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--ink);
-    font-size: 0.9rem;
-  }
-  footer p { margin: 0; }
-</style>
-</head>
-
-<body>
-
-<h1>WW_Nice.grc</h1>
-
-<nav aria-label="Main">
-  <a href="agent_architecture.html">Agent Architecture</a>
-  <a href="grc_ops.html">GRC Operations</a>
-  <a href="security.html">Security</a>
-</nav>
-
-<main>
-  <center><p>This site was initially started to offer automated workflows for Governance, Risk, and Compliance tasks
-  in enterprise environments. As I began explaining the technical setups, it grew into a research
-  journal for the Hermes AI Agent and agent architecture.</p>
-
-  <p>if:<br>
-  You are already well versed in agent configuration, model context protocol, etc.
-  You should navigate to grc operations or security.</p>
-
-  <p>else:<br>
-  Click Agent Architecture to browse through brief but insightful information on what components
-  make up the Nous Hermes agent, and how those components integrate together alongside LLMs to accomplish tasks.</i></p></center><br>
-
-  <p><i>#I am aware I could have vibe-coded a more striking website. This is my humble protest <br>#against information overload, and (ironically)
-      system complexity.</i></p>
-</main>
-
-<footer>
-    <div style="display: flex; justify-content: space-between;">
-      <p style="margin: 0;">WW &middot; Nice.grc</p>
-      <p style="margin: 0;">!DH&lt;3</p>
-    </div>
-
-</footer>
-
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WW_Nice.grc</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
