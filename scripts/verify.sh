@@ -53,6 +53,9 @@ chk "retired pages absent from map" "! grep -qE 'azure_iam|modern_grc|MoE|cicid-
 chk "extractor retires 4 pages"   "grep -q RETIRED scripts/extract-content.mjs"
 chk "header drops duplicate nav"  "! grep -q NavLink src/components/layout/site-header.tsx"
 chk "no duplicate page footer"    "! grep -q 'WW &middot;' src/pages/doc-page.tsx"
+chk "html carries dark class"     "grep -q 'class=\"dark\"' index.html"
+chk "single palette (no candidates)" "! grep -q 'data-theme=' src/index.css"
+chk "Midnight ground token present"  "grep -q '#0e1220' src/index.css"
 
 echo "polish (alignment variant + restored legacy css)"
 chk "doc-page opts into .docs-prose"           "grep -q docs-prose src/pages/doc-page.tsx"

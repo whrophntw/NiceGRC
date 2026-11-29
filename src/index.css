@@ -51,87 +51,59 @@
 }
 
 /* ============================================================
-   NiceGRC theme tokens.
-   The three originals are authoritative:
-     --ink:#12126d  --paper:#e9ded4  --link:#044c9f
-   Everything below maps them onto shadcn's variable contract.
+   NiceGRC theme — "Midnight": deep slate-navy ground, bone text,
+   periwinkle accent. Single scheme; <html> carries `class="dark"`
+   so shadcn's `dark:` variants stay live.
+   (History: the original warm-beige palette read dingy and was retired.)
    ============================================================ */
 :root {
-    --ink: #12126d;
-    --paper: #e9ded4;
-    --link: #044c9f;
+    --ink: #e8e5df;
+    --paper: #0e1220;
+    --link: #7aa2ff;
 
-    --background: var(--paper);
-    --foreground: var(--ink);
+    --background: #0e1220;
+    --foreground: #e8e5df;
 
-    --card: #efe6dd;
-    --card-foreground: var(--ink);
+    --card: #161b2b;
+    --card-foreground: #e8e5df;
 
-    --popover: #efe6dd;
-    --popover-foreground: var(--ink);
+    --popover: #161b2b;
+    --popover-foreground: #e8e5df;
 
-    --primary: var(--link);
-    --primary-foreground: var(--paper);
+    --primary: #7aa2ff;
+    --primary-foreground: #0e1220;
 
-    --secondary: #ded2c6;
-    --secondary-foreground: var(--ink);
+    --secondary: #1b2133;
+    --secondary-foreground: #e8e5df;
 
-    --muted: #e1d6ca;
-    --muted-foreground: #5b5b7e;
+    --muted: #1b2133;
+    --muted-foreground: #9aa3b8;
 
-    --accent: #ddd0c3;
-    --accent-foreground: var(--ink);
+    --accent: #232a40;
+    --accent-foreground: #e8e5df;
 
-    --destructive: #9d2b2b;
+    --destructive: #ef5350;
 
-    --border: #12126d33;      /* ink @ ~20% */
-    --input: #12126d2b;
-    --ring: var(--link);
+    --border: #ffffff1f;
+    --input: #ffffff26;
+    --ring: #7aa2ff;
 
-    --chart-1: #044c9f;
-    --chart-2: #12126d;
-    --chart-3: #5b5b7e;
-    --chart-4: #8a7f74;
-    --chart-5: #c9b8a8;
+    --chart-1: #7aa2ff;
+    --chart-2: #e8e5df;
+    --chart-3: #9aa3b8;
+    --chart-4: #5b6472;
+    --chart-5: #232a40;
 
     --radius: 0.2rem;          /* near-flat: the site rejects "AI-slop" rounding */
 
-    --sidebar: #e4d8cc;
-    --sidebar-foreground: var(--ink);
-    --sidebar-primary: var(--link);
-    --sidebar-primary-foreground: var(--paper);
-    --sidebar-accent: #d8cabc;
-    --sidebar-accent-foreground: var(--ink);
-    --sidebar-border: #12126d33;
-    --sidebar-ring: var(--link);
-}
-
-.dark {
-    --background: #0d0d2e;
-    --foreground: #e9ded4;
-    --card: #12124a;
-    --card-foreground: #e9ded4;
-    --popover: #12124a;
-    --popover-foreground: #e9ded4;
-    --primary: #6ea8ff;
-    --primary-foreground: #0d0d2e;
-    --secondary: #1b1b55;
-    --secondary-foreground: #e9ded4;
-    --muted: #1b1b55;
-    --muted-foreground: #a9a9c9;
-    --accent: #23236a;
-    --accent-foreground: #e9ded4;
-    --border: #e9ded422;
-    --input: #e9ded41f;
-    --ring: #6ea8ff;
-    --sidebar: #12124a;
-    --sidebar-foreground: #e9ded4;
-    --sidebar-primary: #6ea8ff;
-    --sidebar-primary-foreground: #0d0d2e;
-    --sidebar-accent: #23236a;
-    --sidebar-accent-foreground: #e9ded4;
-    --sidebar-border: #e9ded422;
-    --sidebar-ring: #6ea8ff;
+    --sidebar: #12172a;
+    --sidebar-foreground: #e8e5df;
+    --sidebar-primary: #7aa2ff;
+    --sidebar-primary-foreground: #0e1220;
+    --sidebar-accent: #232a40;
+    --sidebar-accent-foreground: #e8e5df;
+    --sidebar-border: #ffffff1f;
+    --sidebar-ring: #7aa2ff;
 }
 
 @layer base {
@@ -223,7 +195,7 @@
   gap: 0.35rem 0.85rem;
   margin: 0 0 1.1rem;
 }
-.doc-prose .link-list a { text-decoration: none; color: var(--link); }
+.doc-prose .link-list a { text-decoration: none; color: var(--primary); }
 .doc-prose .link-list a:hover { text-decoration: underline; }
 .doc-prose .link-list a + a::before { content: "|" / ""; color: #999; margin-right: 0.85rem; }
 .doc-prose .hermes-link { display: block; text-align: center; margin: 1.5rem 0; }
