@@ -23,11 +23,14 @@ const DST = path.join(os.homedir(), "Projects", "nicegrc-react")
 const OUT = path.join(DST, "src", "content")
 const PUB = path.join(DST, "public", "images")
 
+fs.rmSync(OUT, { recursive: true, force: true }) // clean: a retired page must not linger
 fs.mkdirSync(OUT, { recursive: true })
 fs.mkdirSync(PUB, { recursive: true })
 
 const slugify = (f) => f.replace(/\.html$/, "")
-const files = fs.readdirSync(SRC).filter((f) => f.endsWith(".html"))
+// Pages retired from the site entirely: not emitted, and links to them are treated as dead.
+const RETIRED = new Set(["azure_iam", "modern_grc", "MoE", "cicid-pipeline"])
+const files = fs.readdirSync(SRC).filter((f) => f.endsWith(".html") && !RETIRED.has(slugify(f)))
 const slugs = new Set(files.map(slugify)) // every page that actually exists
 
 function extract(file) {

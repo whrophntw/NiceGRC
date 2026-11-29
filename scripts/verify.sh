@@ -33,7 +33,7 @@ chk "test script present"      "grep -q '\"test\"' package.json"
 
 echo "content"
 n=$(ls src/content/*.html 2>/dev/null | wc -l | tr -d ' ')
-[ "$n" = 21 ] && ok "21 fragments" || no "fragments = $n"
+[ "$n" = 17 ] && ok "17 fragments" || no "fragments = $n"
 r=$(grep -rhoE 'href="[^"]+\.html"' src/content 2>/dev/null | grep -v 'href="/' | wc -l | tr -d ' ')
 [ "$r" = 0 ] && ok "no un-rewritten internal .html links" || no "$r residual .html links"
 r=$(grep -rhoE 'src="images/' src/content 2>/dev/null | wc -l | tr -d ' ')
@@ -48,9 +48,9 @@ dead=$(grep -rhoE 'href="/[^"#]+"' src/content 2>/dev/null | sed 's|href="/||; s
 
 echo "ia"
 chk "no drifted App.css import" "! grep -q App.css src/App.tsx src/main.tsx"
-chk "site-map: 21 route entries"  "[ \"$(grep -cE '\{ slug: \"' src/lib/site-map.ts)\" = 21 ]"
-chk "site-map: 4 hidden items"    "[ \"$(grep -c 'hidden: true }' src/lib/site-map.ts)\" = 4 ]"
-chk "sidebar renders visibleGroups" "grep -q visibleGroups src/components/layout/doc-sidebar.tsx"
+chk "site-map: 17 route entries"  "[ \"$(grep -cE '\{ slug: \"' src/lib/site-map.ts)\" = 17 ]"
+chk "retired pages absent from map" "! grep -qE 'azure_iam|modern_grc|MoE|cicid-pipeline' src/lib/site-map.ts"
+chk "extractor retires 4 pages"   "grep -q RETIRED scripts/extract-content.mjs"
 chk "header drops duplicate nav"  "! grep -q NavLink src/components/layout/site-header.tsx"
 chk "no duplicate page footer"    "! grep -q 'WW &middot;' src/pages/doc-page.tsx"
 
