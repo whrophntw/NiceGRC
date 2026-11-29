@@ -25,13 +25,14 @@ const PUB = path.join(DST, "public", "images")
 
 fs.rmSync(OUT, { recursive: true, force: true }) // clean: a retired page must not linger
 fs.mkdirSync(OUT, { recursive: true })
+fs.rmSync(PUB, { recursive: true, force: true }) // clean: a superseded asset must not linger
 fs.mkdirSync(PUB, { recursive: true })
 
 const slugify = (f) => f.replace(/\.html$/, "")
 // Pages retired from the site entirely: not emitted, and links to them are treated as dead.
 const RETIRED = new Set(["azure_iam", "modern_grc", "MoE", "cicid-pipeline"])
-// Images that have a transparent dark twin in assets/image-overrides/ (same filename).
-const DARK_ASSETS = new Set(["hermesArch.svg"])
+// Images with a transparent dark twin in assets/image-overrides/: source file -> twin filename.
+const DARK_TWINS = { "hermesArch.svg": "hermesArch.svg", "arch_diagram.png": "arch_diagram.svg" }
 const files = fs.readdirSync(SRC).filter((f) => f.endsWith(".html") && !RETIRED.has(slugify(f)))
 const slugs = new Set(files.map(slugify)) // every page that actually exists
 
@@ -64,14 +65,17 @@ function extract(file) {
   s = s.replace(/src="images\//gi, 'src="/images/')
   s = s.replace(/src="(?!https?:|\/|data:)([^"]+\.(?:png|jpe?g|webp|svg|gif))"/gi, 'src="/images/$1"')
 
-  // 4. the old light-theme blend is meaningless on the dark theme: strip it.
-  //    Images with no dark twin get a `data-plate` marker (light frame); dark
-  //    twins render transparent and need no marker.
+  // 4. Point images with a dark twin at the twin, and drop the old light-theme
+  //    blend (meaningless on a dark ground). Images that had the blend but no
+  //    twin get a `data-plate` marker for a light frame; twins need none.
   s = s.replace(/<img\b[^>]*>/gi, (tag) => {
-    if (!/mix-blend-mode/i.test(tag)) return tag
-    const file = (tag.match(/src="[^"]*\/([^"/]+)"/) || [])[1] || ""
-    const out = tag.replace(/\s*style="[^"]*mix-blend-mode[^"]*"/i, "")
-    return DARK_ASSETS.has(file) ? out : out.replace(/^<img/i, "<img data-plate")
+    const file = (tag.match(/src="\/images\/([^"/]+)"/) || [])[1] || ""
+    const twin = DARK_TWINS[file]
+    const hadBlend = /mix-blend-mode/i.test(tag)
+    let out = twin ? tag.replace(/src="\/images\/[^"]+"/, `src="/images/${twin}"`) : tag
+    if (hadBlend) out = out.replace(/\s*style="[^"]*mix-blend-mode[^"]*"/i, "")
+    if (hadBlend && !twin) out = out.replace(/^<img/i, "<img data-plate")
+    return out
   })
 
   return s.replace(/\n{3,}/g, "\n\n").trim() + "\n"
@@ -88,7 +92,7 @@ let imgs = 0
 const imgSrc = path.join(SRC, "images")
 if (fs.existsSync(imgSrc)) {
   for (const f of fs.readdirSync(imgSrc)) {
-    if (f === ".DS_Store") continue
+    if (f === ".DS_Store" || DARK_TWINS[f]) continue // superseded by its dark twin
     fs.copyFileSync(path.join(imgSrc, f), path.join(PUB, f))
     imgs++
   }
