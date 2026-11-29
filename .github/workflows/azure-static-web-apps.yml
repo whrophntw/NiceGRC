@@ -1,0 +1,55 @@
+# Deploys the React (Vite) SPA to Azure Static Web Apps.
+#
+# Unlike the old pure-static repo, this one HAS a build step, so:
+#   output_location: "dist"   -> Oryx runs `npm ci && npm run build`, uploads dist/
+#   skip_app_build is NOT set -> if you set it, Oryx uploads the repo root and the
+#                                app 404s on /assets/*.
+#
+# SPA deep links (e.g. /grc_ops) are handled by public/staticwebapp.config.json
+# (navigationFallback), which Oryx copies into dist/.
+#
+# Secret: AZURE_STATIC_WEB_APPS_API_TOKEN (Settings -> Secrets -> Actions).
+# Azure sometimes suffixes this name per-project; keep it identical to what is
+# already configured in the repo.
+
+name: Azure Static Web Apps CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+    branches: [main]
+
+jobs:
+  build_and_deploy_job:
+    if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed')
+    runs-on: ubuntu-latest
+    name: Build and Deploy Job
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+          lfs: false
+      - name: Build And Deploy
+        id: builddeploy
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          action: "upload"
+          app_location: "/"
+          api_location: ""
+          output_location: "dist"
+
+  close_pull_request_job:
+    if: github.event_name == 'pull_request' && github.event.action == 'closed'
+    runs-on: ubuntu-latest
+    name: Close Pull Request Job
+    steps:
+      - name: Close Pull Request
+        id: closepullrequest
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: "close"
