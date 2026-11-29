@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" width="900" height="1100" role="img" aria-labelledby="fig-title d">
+  <title id="fig-title">comply_dotpie.py workflow</title>
+  <desc id="d">comply_dotpie.py passes user selections to the Agent LLM, which queries the Cloud MCP Server (it returns resource and account info) and exports results to results.json; a Python Program reads that output, Identify Changes flags differences, and they land in the Review List.</desc>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 z" fill="#e0a45c"/>
+    </marker>
+  </defs>
+
+  <!-- Hand-rebuilt dark twin of arch_diagram.png: transparent ground (the plate
+       is gone), same 7 nodes / 7 arrows, Midnight palette. -->
+  <style>
+    .lbl  { font-family: "Times New Roman", Times, Georgia, serif; fill: #e8e5df; font-size: 12px; }
+    .dia  { font-family: "Times New Roman", Times, Georgia, serif; fill: #e8e5df; font-size: 11px; }
+    .edge { font-family: "Times New Roman", Times, Georgia, serif; fill: #9aa3b8; font-size: 9.5px; }
+    .box  { fill: rgba(232,229,223,0.055); stroke: #7aa2ff; stroke-width: 1.25; }
+    .cyl  { fill: rgba(232,229,223,0.055); stroke: #7aa2ff; stroke-width: 1.25; }
+    .dec  { fill: rgba(224,164,92,0.10); stroke: #e0a45c; stroke-width: 1.25; }
+    .wire { stroke: #8f9bb3; stroke-width: 1.25; fill: none; }
+    .lid  { stroke: #7aa2ff; stroke-width: 1.25; fill: none; }
+  </style>
+
+  <!-- SCRIPT -->
+  <rect class="box" x="380" y="40" width="280" height="62"/>
+  <text class="lbl" x="520" y="75" text-anchor="middle">comply_dotpie.py</text>
+
+  <!-- LLM -->
+  <rect class="box" x="380" y="180" width="280" height="62"/>
+  <text class="lbl" x="520" y="215" text-anchor="middle">Agent LLM</text>
+
+  <!-- MCP (cylinder, left) -->
+  <path class="cyl" d="M20 172 A100 12 0 0 1 220 172 L220 244 A100 12 0 0 0 20 244 Z"/>
+  <path class="lid" d="M20 172 A100 12 0 0 1 220 172"/>
+  <text class="lbl" x="120" y="212" text-anchor="middle">Cloud MCP Server</text>
+
+  <!-- JSON (cylinder, spine) -->
+  <path class="cyl" d="M400 342 A120 12 0 0 1 640 342 L640 410 A120 12 0 0 0 400 410 Z"/>
+  <path class="lid" d="M400 342 A120 12 0 0 1 640 342"/>
+  <text class="lbl" x="520" y="382" text-anchor="middle">results.json</text>
+
+  <!-- PY -->
+  <rect class="box" x="380" y="490" width="280" height="62"/>
+  <text class="lbl" x="520" y="525" text-anchor="middle">Python Program</text>
+
+  <!-- DIAMOND -->
+  <polygon class="dec" points="520,577 675,655 520,733 365,655"/>
+  <text class="dia" x="520" y="659" text-anchor="middle">Identify Changes</text>
+
+  <!-- LIST -->
+  <rect class="box" x="380" y="800" width="280" height="62"/>
+  <text class="lbl" x="520" y="835" text-anchor="middle">Review List</text>
+
+  <!-- spine arrows -->
+  <path class="wire" d="M520 102 V174" marker-end="url(#arrow)"/>
+  <text class="edge" x="534" y="143">passes user selections</text>
+
+  <path class="wire" d="M520 242 V318" marker-end="url(#arrow)"/>
+  <text class="edge" x="534" y="288">exports results</text>
+
+  <path class="wire" d="M520 422 V482" marker-end="url(#arrow)"/>
+  <text class="edge" x="534" y="458">reads output</text>
+
+  <path class="wire" d="M520 552 V573" marker-end="url(#arrow)"/>
+
+  <path class="wire" d="M520 733 V794" marker-end="url(#arrow)"/>
+  <text class="edge" x="534" y="769">flagged changes</text>
+
+  <!-- LLM <-> MCP -->
+  <path class="wire" d="M380 195 H228" marker-end="url(#arrow)"/>
+  <text class="edge" x="302" y="186" text-anchor="middle">queries MCP server</text>
+
+  <path class="wire" d="M220 225 H374" marker-end="url(#arrow)"/>
+  <text class="edge" x="300" y="245" text-anchor="middle">returns resource &amp; account info</text>
+</svg>

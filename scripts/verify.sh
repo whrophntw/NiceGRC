@@ -67,6 +67,15 @@ chk "link-list separators restored"            "grep -qF 'link-list a + a::befor
 if grep -qF '/ ""' src/index.css; then ok "pipe carries empty alt-text (a11y)"
 else no "pipe carries empty alt-text (a11y)"; fi
 
+echo "images (dark theme)"
+chk "both dark twins exist"       "test -f assets/image-overrides/hermesArch.svg && test -f assets/image-overrides/arch_diagram.svg"
+chk "twins shipped to public"     "grep -q 'e8e5df' public/images/hermesArch.svg && grep -q 'e8e5df' public/images/arch_diagram.svg"
+chk "comply_dotpie uses .svg twin" "grep -q 'arch_diagram.svg' src/content/comply_dotpie.html"
+chk "no plate where a twin exists" "! grep -q 'data-plate' src/content/comply_dotpie.html && ! grep -q 'data-plate' src/content/hermes_architecture.html"
+chk "superceded raster not shipped" "! test -f public/images/arch_diagram.png"
+chk "no inline blend in content"  "! grep -rq 'mix-blend-mode' src/content"
+chk "remaining raster keeps plate" "grep -q 'data-plate' src/content/hermes_tools.html"
+
 echo "serve (SPA deep links via navigationFallback)"
 node_modules/.bin/vite preview --port 4199 --strictPort >/tmp/hermes-verify-preview.log 2>&1 &
 pid=$!; sleep 3
