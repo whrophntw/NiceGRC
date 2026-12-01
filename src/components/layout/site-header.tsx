@@ -1,17 +1,12 @@
+/**
+ * The one horizontal bar above the two columns: sidebar toggle · brand · repo
+ * link. No section links here — the left nav already owns navigation, so a
+ * second copy in the header was pure duplication. **/
+
 import { Link, NavLink } from "react-router-dom"
 import { GitBranch } from "lucide-react"
 import { SidebarTrigger } from "@/components/ui/sidebar"
 import { cn } from "@/lib/utils"
-
-/**
- * The one horizontal bar above the two columns: sidebar toggle · brand · repo
- * link. No section links here — the left nav already owns navigation, so a
- * second copy in the header was pure duplication.
-
-import { Link, NavLink } from "react-router-dom"
-import { GitBranch } from "lucide-react"
-import { SidebarTrigger } from "@/components/ui/sidebar"
-import { cn } from "@/lib/utils"**/
 
 const top = [
   { to: "/agent_architecture", label: "Agent Architecture" },
