@@ -51,6 +51,7 @@
 }
 
 /* ============================================================
+<<<<<<< HEAD
    NiceGRC theme — "Midnight": deep slate-navy ground, bone text,
    periwinkle accent. Single scheme; <html> carries `class="dark"`
    so shadcn's `dark:` variants stay live.
@@ -104,6 +105,89 @@
     --sidebar-accent-foreground: #e8e5df;
     --sidebar-border: #ffffff1f;
     --sidebar-ring: #7aa2ff;
+=======
+   NiceGRC theme tokens.
+   The three originals are authoritative:
+     --ink:#12126d  --paper:#e9ded4  --link:#044c9f
+   Everything below maps them onto shadcn's variable contract.
+   ============================================================ */
+:root {
+    --ink: #12126d;
+    --paper: #e9ded4;
+    --link: #044c9f;
+
+    --background: var(--paper);
+    --foreground: var(--ink);
+
+    --card: #efe6dd;
+    --card-foreground: var(--ink);
+
+    --popover: #efe6dd;
+    --popover-foreground: var(--ink);
+
+    --primary: var(--link);
+    --primary-foreground: var(--paper);
+
+    --secondary: #ded2c6;
+    --secondary-foreground: var(--ink);
+
+    --muted: #e1d6ca;
+    --muted-foreground: #5b5b7e;
+
+    --accent: #ddd0c3;
+    --accent-foreground: var(--ink);
+
+    --destructive: #9d2b2b;
+
+    --border: #12126d33;      /* ink @ ~20% */
+    --input: #12126d2b;
+    --ring: var(--link);
+
+    --chart-1: #044c9f;
+    --chart-2: #12126d;
+    --chart-3: #5b5b7e;
+    --chart-4: #8a7f74;
+    --chart-5: #c9b8a8;
+
+    --radius: 0.2rem;          /* near-flat: the site rejects "AI-slop" rounding */
+
+    --sidebar: #e4d8cc;
+    --sidebar-foreground: var(--ink);
+    --sidebar-primary: var(--link);
+    --sidebar-primary-foreground: var(--paper);
+    --sidebar-accent: #d8cabc;
+    --sidebar-accent-foreground: var(--ink);
+    --sidebar-border: #12126d33;
+    --sidebar-ring: var(--link);
+}
+
+.dark {
+    --background: #0d0d2e;
+    --foreground: #e9ded4;
+    --card: #12124a;
+    --card-foreground: #e9ded4;
+    --popover: #12124a;
+    --popover-foreground: #e9ded4;
+    --primary: #6ea8ff;
+    --primary-foreground: #0d0d2e;
+    --secondary: #1b1b55;
+    --secondary-foreground: #e9ded4;
+    --muted: #1b1b55;
+    --muted-foreground: #a9a9c9;
+    --accent: #23236a;
+    --accent-foreground: #e9ded4;
+    --border: #e9ded422;
+    --input: #e9ded41f;
+    --ring: #6ea8ff;
+    --sidebar: #12124a;
+    --sidebar-foreground: #e9ded4;
+    --sidebar-primary: #6ea8ff;
+    --sidebar-primary-foreground: #0d0d2e;
+    --sidebar-accent: #23236a;
+    --sidebar-accent-foreground: #e9ded4;
+    --sidebar-border: #e9ded422;
+    --sidebar-ring: #6ea8ff;
+>>>>>>> dfdc479 (Rebuild nicegrc.com as a React + Tailwind v4 + shadcn/ui SPA)
 }
 
 @layer base {
@@ -158,6 +242,7 @@
 .doc-prose ol { list-style: decimal; padding-left: 1.25rem; margin: 0 0 1.1rem; }
 .doc-prose li { margin-bottom: 0.5rem; }
 .doc-prose img { max-width: 100%; height: auto; display: block; margin: 2rem auto; }
+<<<<<<< HEAD
 /* The old site dissolved light "plate" images into the paper with
    `mix-blend-mode: multiply` (white × paper ≈ paper); on the dark theme that
    only compounds darkness. The extractor strips the blend and tags raster
@@ -169,6 +254,8 @@
   border-radius: 3px;
   padding: 0.5rem;
 }
+=======
+>>>>>>> dfdc479 (Rebuild nicegrc.com as a React + Tailwind v4 + shadcn/ui SPA)
 .doc-prose figure { margin: 2rem 0 1.1rem; }
 .doc-prose figcaption { margin-top: 0.9rem; font-size: 0.85rem; opacity: 0.72; }
 .doc-prose center { display: block; text-align: center; }
@@ -206,7 +293,11 @@
   gap: 0.35rem 0.85rem;
   margin: 0 0 1.1rem;
 }
+<<<<<<< HEAD
 .doc-prose .link-list a { text-decoration: none; color: var(--primary); }
+=======
+.doc-prose .link-list a { text-decoration: none; color: var(--link); }
+>>>>>>> dfdc479 (Rebuild nicegrc.com as a React + Tailwind v4 + shadcn/ui SPA)
 .doc-prose .link-list a:hover { text-decoration: underline; }
 .doc-prose .link-list a + a::before { content: "|" / ""; color: #999; margin-right: 0.85rem; }
 .doc-prose .hermes-link { display: block; text-align: center; margin: 1.5rem 0; }

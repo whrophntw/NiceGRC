@@ -16,6 +16,12 @@ import { cn } from "@/lib/utils"
  * The LEFT column. Fixed full-height panel on desktop with a right border
  * (litellm-style); under `md` shadcn turns the same markup into an off-canvas
  * Sheet driven by <SidebarTrigger/> in the header.
+<<<<<<< HEAD
+=======
+ *
+ * No wordmark here on purpose — the header owns the brand, so the sidebar can
+ * spend its first pixels on navigation.
+>>>>>>> dfdc479 (Rebuild nicegrc.com as a React + Tailwind v4 + shadcn/ui SPA)
  */
 export function DocSidebar() {
   const { pathname } = useLocation()

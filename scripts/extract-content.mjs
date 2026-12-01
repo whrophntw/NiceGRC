@@ -23,6 +23,7 @@ const DST = path.join(os.homedir(), "Projects", "nicegrc-react")
 const OUT = path.join(DST, "src", "content")
 const PUB = path.join(DST, "public", "images")
 
+<<<<<<< HEAD
 fs.rmSync(OUT, { recursive: true, force: true }) // clean: a retired page must not linger
 fs.mkdirSync(OUT, { recursive: true })
 fs.rmSync(PUB, { recursive: true, force: true }) // clean: a superseded asset must not linger
@@ -34,6 +35,13 @@ const RETIRED = new Set(["azure_iam", "modern_grc", "MoE", "cicid-pipeline"])
 // Images with a transparent dark twin in assets/image-overrides/: source file -> twin filename.
 const DARK_TWINS = { "hermesArch.svg": "hermesArch.svg", "arch_diagram.png": "arch_diagram.svg" }
 const files = fs.readdirSync(SRC).filter((f) => f.endsWith(".html") && !RETIRED.has(slugify(f)))
+=======
+fs.mkdirSync(OUT, { recursive: true })
+fs.mkdirSync(PUB, { recursive: true })
+
+const slugify = (f) => f.replace(/\.html$/, "")
+const files = fs.readdirSync(SRC).filter((f) => f.endsWith(".html"))
+>>>>>>> dfdc479 (Rebuild nicegrc.com as a React + Tailwind v4 + shadcn/ui SPA)
 const slugs = new Set(files.map(slugify)) // every page that actually exists
 
 function extract(file) {
@@ -65,6 +73,7 @@ function extract(file) {
   s = s.replace(/src="images\//gi, 'src="/images/')
   s = s.replace(/src="(?!https?:|\/|data:)([^"]+\.(?:png|jpe?g|webp|svg|gif))"/gi, 'src="/images/$1"')
 
+<<<<<<< HEAD
   // 4. Point images with a dark twin at the twin, and drop the old light-theme
   //    blend (meaningless on a dark ground). Images that had the blend but no
   //    twin get a `data-plate` marker for a light frame; twins need none.
@@ -78,6 +87,8 @@ function extract(file) {
     return out
   })
 
+=======
+>>>>>>> dfdc479 (Rebuild nicegrc.com as a React + Tailwind v4 + shadcn/ui SPA)
   return s.replace(/\n{3,}/g, "\n\n").trim() + "\n"
 }
 
@@ -92,12 +103,17 @@ let imgs = 0
 const imgSrc = path.join(SRC, "images")
 if (fs.existsSync(imgSrc)) {
   for (const f of fs.readdirSync(imgSrc)) {
+<<<<<<< HEAD
     if (f === ".DS_Store" || DARK_TWINS[f]) continue // superseded by its dark twin
+=======
+    if (f === ".DS_Store") continue
+>>>>>>> dfdc479 (Rebuild nicegrc.com as a React + Tailwind v4 + shadcn/ui SPA)
     fs.copyFileSync(path.join(imgSrc, f), path.join(PUB, f))
     imgs++
   }
 }
 console.log(`copied ${imgs} images -> public/images/`)
+<<<<<<< HEAD
 
 // dark twins override their light originals under the same filename
 const OVR = path.join(DST, "assets", "image-overrides")
@@ -110,3 +126,5 @@ if (fs.existsSync(OVR)) {
   }
   console.log(`overlaid ${ov} dark asset(s) -> public/images/`)
 }
+=======
+>>>>>>> dfdc479 (Rebuild nicegrc.com as a React + Tailwind v4 + shadcn/ui SPA)

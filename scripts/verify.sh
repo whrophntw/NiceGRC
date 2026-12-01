@@ -33,7 +33,11 @@ chk "test script present"      "grep -q '\"test\"' package.json"
 
 echo "content"
 n=$(ls src/content/*.html 2>/dev/null | wc -l | tr -d ' ')
+<<<<<<< HEAD
 [ "$n" = 17 ] && ok "17 fragments" || no "fragments = $n"
+=======
+[ "$n" = 21 ] && ok "21 fragments" || no "fragments = $n"
+>>>>>>> dfdc479 (Rebuild nicegrc.com as a React + Tailwind v4 + shadcn/ui SPA)
 r=$(grep -rhoE 'href="[^"]+\.html"' src/content 2>/dev/null | grep -v 'href="/' | wc -l | tr -d ' ')
 [ "$r" = 0 ] && ok "no un-rewritten internal .html links" || no "$r residual .html links"
 r=$(grep -rhoE 'src="images/' src/content 2>/dev/null | wc -l | tr -d ' ')
@@ -48,6 +52,7 @@ dead=$(grep -rhoE 'href="/[^"#]+"' src/content 2>/dev/null | sed 's|href="/||; s
 
 echo "ia"
 chk "no drifted App.css import" "! grep -q App.css src/App.tsx src/main.tsx"
+<<<<<<< HEAD
 chk "site-map: 17 route entries"  "[ \"$(grep -cE '\{ slug: \"' src/lib/site-map.ts)\" = 17 ]"
 chk "retired pages absent from map" "! grep -qE 'azure_iam|modern_grc|MoE|cicid-pipeline' src/lib/site-map.ts"
 chk "extractor retires 4 pages"   "grep -q RETIRED scripts/extract-content.mjs"
@@ -56,6 +61,10 @@ chk "no duplicate page footer"    "! grep -q 'WW &middot;' src/pages/doc-page.ts
 chk "html carries dark class"     "grep -q 'class=\"dark\"' index.html"
 chk "single palette (no candidates)" "! grep -q 'data-theme=' src/index.css"
 chk "Midnight ground token present"  "grep -q '#0e1220' src/index.css"
+=======
+chk "site-map: 21 nav items"    "[ \"$(grep -cE '\{ slug: \"' src/lib/site-map.ts)\" = 21 ]"
+chk "site-map: 21 route paths"  "[ \"$(grep -c 'path: \"/' src/lib/site-map.ts)\" = 21 ]"
+>>>>>>> dfdc479 (Rebuild nicegrc.com as a React + Tailwind v4 + shadcn/ui SPA)
 
 echo "polish (alignment variant + restored legacy css)"
 chk "doc-page opts into .docs-prose"           "grep -q docs-prose src/pages/doc-page.tsx"
@@ -67,6 +76,7 @@ chk "link-list separators restored"            "grep -qF 'link-list a + a::befor
 if grep -qF '/ ""' src/index.css; then ok "pipe carries empty alt-text (a11y)"
 else no "pipe carries empty alt-text (a11y)"; fi
 
+<<<<<<< HEAD
 echo "images (dark theme)"
 chk "both dark twins exist"       "test -f assets/image-overrides/hermesArch.svg && test -f assets/image-overrides/arch_diagram.svg"
 chk "twins shipped to public"     "grep -q 'e8e5df' public/images/hermesArch.svg && grep -q 'e8e5df' public/images/arch_diagram.svg"
@@ -76,6 +86,8 @@ chk "superceded raster not shipped" "! test -f public/images/arch_diagram.png"
 chk "no inline blend in content"  "! grep -rq 'mix-blend-mode' src/content"
 chk "remaining raster keeps plate" "grep -q 'data-plate' src/content/hermes_tools.html"
 
+=======
+>>>>>>> dfdc479 (Rebuild nicegrc.com as a React + Tailwind v4 + shadcn/ui SPA)
 echo "serve (SPA deep links via navigationFallback)"
 node_modules/.bin/vite preview --port 4199 --strictPort >/tmp/hermes-verify-preview.log 2>&1 &
 pid=$!; sleep 3
