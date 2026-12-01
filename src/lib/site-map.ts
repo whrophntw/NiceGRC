@@ -1,13 +1,10 @@
 /**
  * The NiceGRC information architecture, hand-mapped from the old static site.
-<<<<<<< HEAD
  * Every entry is a page that was migrated and is still published. Pages removed
  * from the site live in `RETIRED` in scripts/extract-content.mjs — retire a page
  * there and delete it here; there is no "hide" state.
-=======
  * Every entry here is a real page that was extracted from ~/Projects/nicegrc-site.
  * The left sidebar renders these groups verbatim.
->>>>>>> dfdc479 (Rebuild nicegrc.com as a React + Tailwind v4 + shadcn/ui SPA)
  */
 export type NavItem = { slug: string; path: string; title: string; blurb?: string }
 export type NavGroup = { label: string; items: NavItem[] }
@@ -42,19 +39,15 @@ export const navGroups: NavGroup[] = [
       { slug: "acceptVdenyN", path: "/acceptVdenyN", title: "Accept Voodoo Deny Negligence" },
       { slug: "businessRisk", path: "/businessRisk", title: "businessRisk" },
       { slug: "comply_dotpie", path: "/comply_dotpie", title: "comply_dotpie.py" },
-<<<<<<< HEAD
-=======
       { slug: "azure_iam", path: "/azure_iam", title: "Azure IAM" },
       { slug: "modern_grc", path: "/modern_grc", title: "Modern GRC" },
->>>>>>> dfdc479 (Rebuild nicegrc.com as a React + Tailwind v4 + shadcn/ui SPA)
     ],
   },
   {
     label: "Security",
     items: [{ slug: "security", path: "/security", title: "CI/CD as Security" }],
   },
-<<<<<<< HEAD
-=======
+
   {
     label: "Research Notes",
     items: [
@@ -62,7 +55,6 @@ export const navGroups: NavGroup[] = [
       { slug: "cicid-pipeline", path: "/cicid-pipeline", title: "CI/CD Pipeline" },
     ],
   },
->>>>>>> dfdc479 (Rebuild nicegrc.com as a React + Tailwind v4 + shadcn/ui SPA)
 ]
 
 export const allItems = navGroups.flatMap((g) => g.items)

@@ -5,7 +5,6 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    /* ---- NiceGRC type: the site is deliberately Times/serif ---- */
     --font-sans: "Times New Roman", Times, Georgia, serif;
     --font-heading: "Times New Roman", Times, Georgia, serif;
     --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -50,13 +49,6 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* ============================================================
-<<<<<<< HEAD
-   NiceGRC theme — "Midnight": deep slate-navy ground, bone text,
-   periwinkle accent. Single scheme; <html> carries `class="dark"`
-   so shadcn's `dark:` variants stay live.
-   (History: the original warm-beige palette read dingy and was retired.)
-   ============================================================ */
 :root {
     --ink: #e8e5df;
     --paper: #0e1220;
@@ -105,12 +97,8 @@
     --sidebar-accent-foreground: #e8e5df;
     --sidebar-border: #ffffff1f;
     --sidebar-ring: #7aa2ff;
-=======
-   NiceGRC theme tokens.
-   The three originals are authoritative:
-     --ink:#12126d  --paper:#e9ded4  --link:#044c9f
-   Everything below maps them onto shadcn's variable contract.
-   ============================================================ */
+}
+
 :root {
     --ink: #12126d;
     --paper: #e9ded4;
@@ -187,8 +175,7 @@
     --sidebar-accent-foreground: #e9ded4;
     --sidebar-border: #e9ded422;
     --sidebar-ring: #6ea8ff;
->>>>>>> dfdc479 (Rebuild nicegrc.com as a React + Tailwind v4 + shadcn/ui SPA)
-}
+    }
 
 @layer base {
   * {
@@ -212,12 +199,6 @@
   }
 }
 
-/* ============================================================
-   .doc-prose — styles raw HTML ported from the old static pages.
-   Tailwind's preflight strips default element styling, so the
-   migrated content needs its own typographic layer. This mirrors
-   the original per-page <style> blocks (Times, 17px, 1.55).
-   ============================================================ */
 .doc-prose {
   font-size: 1.0625rem;      /* 17px */
   line-height: 1.55;
@@ -242,25 +223,16 @@
 .doc-prose ol { list-style: decimal; padding-left: 1.25rem; margin: 0 0 1.1rem; }
 .doc-prose li { margin-bottom: 0.5rem; }
 .doc-prose img { max-width: 100%; height: auto; display: block; margin: 2rem auto; }
-<<<<<<< HEAD
-/* The old site dissolved light "plate" images into the paper with
-   `mix-blend-mode: multiply` (white × paper ≈ paper); on the dark theme that
-   only compounds darkness. The extractor strips the blend and tags raster
-   images `data-plate` — a light frame for them to sit in. Images with a dark
-   twin (assets/image-overrides/) get no tag and blend into the page. */
 .doc-prose img[data-plate] {
   background: #f4f4f4;
   border: 1px solid var(--border);
   border-radius: 3px;
   padding: 0.5rem;
 }
-=======
->>>>>>> dfdc479 (Rebuild nicegrc.com as a React + Tailwind v4 + shadcn/ui SPA)
+
 .doc-prose figure { margin: 2rem 0 1.1rem; }
 .doc-prose figcaption { margin-top: 0.9rem; font-size: 0.85rem; opacity: 0.72; }
 .doc-prose center { display: block; text-align: center; }
-/* The old site centered long-form prose with <center>; cap its measure so the
-   lines don't run the full column. Confirm-then-flip: see MIGRATION.md §10. */
 .doc-prose center p { max-width: 58ch; margin-left: auto; margin-right: auto; }
 .doc-prose u { text-decoration: underline; }
 .doc-prose pre {
@@ -284,8 +256,6 @@
 }
 .doc-prose blockquote p:last-child { margin-bottom: 0; }
 .doc-prose hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
-/* Restore the legacy page-scoped classes the migrator flattened:
-   `.link-list` was the "|"-separated footer nav; `.hermes-link` a centered CTA. */
 .doc-prose .link-list {
   display: flex;
   flex-wrap: wrap;
@@ -293,18 +263,12 @@
   gap: 0.35rem 0.85rem;
   margin: 0 0 1.1rem;
 }
-<<<<<<< HEAD
+
 .doc-prose .link-list a { text-decoration: none; color: var(--primary); }
-=======
 .doc-prose .link-list a { text-decoration: none; color: var(--link); }
->>>>>>> dfdc479 (Rebuild nicegrc.com as a React + Tailwind v4 + shadcn/ui SPA)
 .doc-prose .link-list a:hover { text-decoration: underline; }
 .doc-prose .link-list a + a::before { content: "|" / ""; color: #999; margin-right: 0.85rem; }
 .doc-prose .hermes-link { display: block; text-align: center; margin: 1.5rem 0; }
-
-/* Content pages opt into left-aligned docs prose; figures + captions stay
-   centered. The landing omits `.docs-prose` and keeps the centered hero.
-   See MIGRATION.md §10 for the rationale. */
 .doc-prose.docs-prose { text-align: left; }
 .doc-prose.docs-prose h1 { text-align: left; }
 .doc-prose.docs-prose center { text-align: left; }
